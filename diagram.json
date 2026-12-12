@@ -1,0 +1,735 @@
+{
+  "version": 1,
+  "author": "Etudiant 2GII - ENETCom",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-devkit-c-v4",
+      "id": "esp",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-lcd1602",
+      "id": "lcd",
+      "top": -220,
+      "left": 180,
+      "attrs": {
+        "pins": "i2c",
+        "address": "0x27"
+      }
+    },
+    {
+      "type": "wokwi-photoresistor-sensor",
+      "id": "ldr",
+      "top": -110,
+      "left": -340,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-relay-module",
+      "id": "relay_cool",
+      "top": -20,
+      "left": -460,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_cool",
+      "top": -100,
+      "left": -350,
+      "attrs": {
+        "color": "blue",
+        "label": "COMP"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_cool",
+      "top": -75,
+      "left": -280,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_alarm",
+      "top": 10,
+      "left": -210,
+      "attrs": {
+        "color": "red",
+        "label": "ALR"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_alarm",
+      "top": 35,
+      "left": -300,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_door",
+      "top": 85,
+      "left": -210,
+      "attrs": {
+        "color": "yellow",
+        "label": "PORTE"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_door",
+      "top": 110,
+      "left": -300,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_normal",
+      "top": 160,
+      "left": -210,
+      "attrs": {
+        "color": "green",
+        "label": "NORM"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_norm",
+      "top": 185,
+      "left": -300,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-membrane-keypad",
+      "id": "keypad",
+      "top": 250,
+      "left": -420,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_kp1",
+      "top": 250,
+      "left": -150,
+      "attrs": {
+        "value": "10000"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_kp2",
+      "top": 275,
+      "left": -150,
+      "attrs": {
+        "value": "10000"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_kp3",
+      "top": 300,
+      "left": -150,
+      "attrs": {
+        "value": "10000"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_kp4",
+      "top": 325,
+      "left": -150,
+      "attrs": {
+        "value": "10000"
+      }
+    },
+    {
+      "type": "wokwi-buzzer",
+      "id": "buzzer",
+      "top": -60,
+      "left": 250,
+      "attrs": {
+        "volume": "0.5"
+      }
+    },
+    {
+      "type": "wokwi-slide-switch",
+      "id": "door_sw",
+      "top": 60,
+      "left": 250,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-dht22",
+      "id": "dht_amb",
+      "top": 140,
+      "left": 250,
+      "attrs": {
+        "temperature": "22.5",
+        "humidity": "48"
+      }
+    },
+    {
+      "type": "wokwi-ds18b20",
+      "id": "temp_stock",
+      "top": 290,
+      "left": 260,
+      "attrs": {
+        "temperature": "4.0"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_ds_pullup",
+      "top": 265,
+      "left": 180,
+      "attrs": {
+        "value": "4700"
+      }
+    }
+  ],
+  "connections": [
+    [
+      "esp:TX",
+      "$serialMonitor:RX",
+      "",
+      []
+    ],
+    [
+      "esp:RX",
+      "$serialMonitor:TX",
+      "",
+      []
+    ],
+    [
+      "lcd:VCC",
+      "esp:5V",
+      "red",
+      [
+        "h-15",
+        "v170",
+        "h-180",
+        "*",
+        "h-15"
+      ]
+    ],
+    [
+      "lcd:GND",
+      "esp:GND.2",
+      "black",
+      [
+        "h-25",
+        "*",
+        "h15"
+      ]
+    ],
+    [
+      "lcd:SDA",
+      "esp:21",
+      "cyan",
+      [
+        "h-35",
+        "*",
+        "h25"
+      ]
+    ],
+    [
+      "lcd:SCL",
+      "esp:22",
+      "blue",
+      [
+        "h-45",
+        "*",
+        "h35"
+      ]
+    ],
+    [
+      "ldr:VCC",
+      "esp:3V3",
+      "red",
+      [
+        "h20",
+        "*",
+        "h-25"
+      ]
+    ],
+    [
+      "ldr:GND",
+      "esp:GND.1",
+      "black",
+      [
+        "h30",
+        "*",
+        "h-20"
+      ]
+    ],
+    [
+      "ldr:AO",
+      "esp:34",
+      "yellow",
+      [
+        "h40",
+        "*",
+        "h-30"
+      ]
+    ],
+    [
+      "relay_cool:VCC",
+      "esp:5V",
+      "red",
+      [
+        "h-20",
+        "v140",
+        "h320",
+        "*",
+        "h-25"
+      ]
+    ],
+    [
+      "relay_cool:GND",
+      "esp:GND.1",
+      "black",
+      [
+        "h-30",
+        "v150",
+        "h320",
+        "*",
+        "h-25"
+      ]
+    ],
+    [
+      "relay_cool:IN",
+      "esp:26",
+      "blue",
+      [
+        "h-40",
+        "v160",
+        "h320",
+        "*",
+        "h-40"
+      ]
+    ],
+    [
+      "relay_cool:COM",
+      "esp:5V",
+      "red",
+      [
+        "h15",
+        "v120",
+        "h180",
+        "*",
+        "h-35"
+      ]
+    ],
+    [
+      "relay_cool:NO",
+      "led_cool:A",
+      "blue",
+      [
+        "h15",
+        "v-40",
+        "h20"
+      ]
+    ],
+    [
+      "led_cool:C",
+      "r_cool:1",
+      "black",
+      [
+        "v10",
+        "h20"
+      ]
+    ],
+    [
+      "r_cool:2",
+      "esp:GND.1",
+      "black",
+      [
+        "h20",
+        "*",
+        "h-30"
+      ]
+    ],
+    [
+      "esp:33",
+      "led_alarm:A",
+      "red",
+      [
+        "h-55",
+        "*",
+        "v10"
+      ]
+    ],
+    [
+      "led_alarm:C",
+      "r_alarm:1",
+      "black",
+      [
+        "v10",
+        "*",
+        "h10"
+      ]
+    ],
+    [
+      "r_alarm:2",
+      "esp:GND.1",
+      "black",
+      [
+        "h-15",
+        "*",
+        "h-35"
+      ]
+    ],
+    [
+      "esp:25",
+      "led_door:A",
+      "yellow",
+      [
+        "h-50",
+        "*",
+        "v10"
+      ]
+    ],
+    [
+      "led_door:C",
+      "r_door:1",
+      "black",
+      [
+        "v10",
+        "*",
+        "h10"
+      ]
+    ],
+    [
+      "r_door:2",
+      "esp:GND.1",
+      "black",
+      [
+        "h-20",
+        "*",
+        "h-40"
+      ]
+    ],
+    [
+      "esp:27",
+      "led_normal:A",
+      "green",
+      [
+        "h-45",
+        "*",
+        "v10"
+      ]
+    ],
+    [
+      "led_normal:C",
+      "r_norm:1",
+      "black",
+      [
+        "v10",
+        "*",
+        "h10"
+      ]
+    ],
+    [
+      "r_norm:2",
+      "esp:GND.1",
+      "black",
+      [
+        "h-25",
+        "*",
+        "h-45"
+      ]
+    ],
+    [
+      "keypad:R1",
+      "esp:32",
+      "magenta",
+      [
+        "v15",
+        "*",
+        "h-60"
+      ]
+    ],
+    [
+      "keypad:R2",
+      "esp:35",
+      "magenta",
+      [
+        "v20",
+        "*",
+        "h-65"
+      ]
+    ],
+    [
+      "keypad:R3",
+      "esp:VP",
+      "magenta",
+      [
+        "v25",
+        "*",
+        "h-70"
+      ]
+    ],
+    [
+      "keypad:R4",
+      "esp:VN",
+      "magenta",
+      [
+        "v30",
+        "*",
+        "h-75"
+      ]
+    ],
+    [
+      "keypad:C1",
+      "esp:13",
+      "violet",
+      [
+        "v35",
+        "*",
+        "h-55"
+      ]
+    ],
+    [
+      "keypad:C2",
+      "esp:14",
+      "violet",
+      [
+        "v40",
+        "*",
+        "h-50"
+      ]
+    ],
+    [
+      "keypad:C3",
+      "esp:18",
+      "violet",
+      [
+        "v45",
+        "*",
+        "h55"
+      ]
+    ],
+    [
+      "keypad:C4",
+      "esp:19",
+      "violet",
+      [
+        "v50",
+        "*",
+        "h65"
+      ]
+    ],
+    [
+      "r_kp1:1",
+      "esp:3V3",
+      "red",
+      [
+        "h-15",
+        "*",
+        "h-80"
+      ]
+    ],
+    [
+      "r_kp1:2",
+      "esp:32",
+      "magenta",
+      [
+        "h15",
+        "*",
+        "h-60"
+      ]
+    ],
+    [
+      "r_kp2:1",
+      "esp:3V3",
+      "red",
+      [
+        "h-20",
+        "*",
+        "h-85"
+      ]
+    ],
+    [
+      "r_kp2:2",
+      "esp:35",
+      "magenta",
+      [
+        "h20",
+        "*",
+        "h-65"
+      ]
+    ],
+    [
+      "r_kp3:1",
+      "esp:3V3",
+      "red",
+      [
+        "h-25",
+        "*",
+        "h-90"
+      ]
+    ],
+    [
+      "r_kp3:2",
+      "esp:VP",
+      "magenta",
+      [
+        "h25",
+        "*",
+        "h-70"
+      ]
+    ],
+    [
+      "r_kp4:1",
+      "esp:3V3",
+      "red",
+      [
+        "h-30",
+        "*",
+        "h-95"
+      ]
+    ],
+    [
+      "r_kp4:2",
+      "esp:VN",
+      "magenta",
+      [
+        "h30",
+        "*",
+        "h-75"
+      ]
+    ],
+    [
+      "esp:23",
+      "buzzer:2",
+      "orange",
+      [
+        "h55",
+        "*",
+        "h-20"
+      ]
+    ],
+    [
+      "buzzer:1",
+      "esp:GND.2",
+      "black",
+      [
+        "h-20",
+        "*",
+        "h20"
+      ]
+    ],
+    [
+      "door_sw:1",
+      "esp:GND.3",
+      "black",
+      [
+        "h20",
+        "*",
+        "h30"
+      ]
+    ],
+    [
+      "door_sw:2",
+      "esp:17",
+      "purple",
+      [
+        "h-45",
+        "*",
+        "h45"
+      ]
+    ],
+    [
+      "dht_amb:VCC",
+      "esp:3V3",
+      "red",
+      [
+        "v15",
+        "*",
+        "h-20"
+      ]
+    ],
+    [
+      "dht_amb:GND",
+      "esp:GND.3",
+      "black",
+      [
+        "v20",
+        "*",
+        "h25"
+      ]
+    ],
+    [
+      "dht_amb:SDA",
+      "esp:16",
+      "green",
+      [
+        "h-55",
+        "*",
+        "h40"
+      ]
+    ],
+    [
+      "temp_stock:VCC",
+      "esp:3V3",
+      "red",
+      [
+        "v20",
+        "*",
+        "h-15"
+      ]
+    ],
+    [
+      "temp_stock:GND",
+      "esp:GND.3",
+      "black",
+      [
+        "v15",
+        "*",
+        "h20"
+      ]
+    ],
+    [
+      "temp_stock:DQ",
+      "esp:4",
+      "orange",
+      [
+        "h-75",
+        "*",
+        "h35"
+      ]
+    ],
+    [
+      "r_ds_pullup:1",
+      "esp:3V3",
+      "red",
+      [
+        "h-15",
+        "*",
+        "h-20"
+      ]
+    ],
+    [
+      "r_ds_pullup:2",
+      "esp:4",
+      "orange",
+      [
+        "h-20",
+        "*",
+        "h35"
+      ]
+    ]
+  ],
+  "dependencies": {}
+}
